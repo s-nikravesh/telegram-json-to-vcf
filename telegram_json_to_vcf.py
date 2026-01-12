@@ -88,6 +88,9 @@ with open(vcf_file, "w", encoding="utf8") as f:
         fname = contact["first_name"]
         lname = contact["last_name"]
         cell = contact["phone_number"]
+        if cell[:2] == "00":
+            cell = "+" + cell[2:]
+
         vcard = vcf(fname, lname, cell)
 
         is_okay = ask(vcard, add_all)
